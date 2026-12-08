@@ -1,0 +1,20 @@
+name = "gamelet-sandbox"
+main = "src/index.ts"
+compatibility_date = "2026-01-01"
+
+# Production custom route for single-level wildcard under Free Universal SSL:
+routes = [{ pattern = "*.oncebench.com/*", zone_name = "oncebench.com" }]
+
+[vars]
+MAIN_ORIGIN = "https://oncebench.com"
+SANDBOX_DOMAIN = "oncebench.com"
+SANDBOX_SUBDOMAIN_PREFIX = "g-"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "gamelet-db"
+database_id = "f55a2f1b-48e7-4f88-9674-bf75a7c0a865"
+
+[[r2_buckets]]
+binding = "GAMES_BUCKET"
+bucket_name = "gamelet-games"

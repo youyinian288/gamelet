@@ -1,0 +1,33 @@
+name: Validate Game Submission
+
+on:
+  repository_dispatch:
+    types: [validate_submission]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12.21.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'pnpm'
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @gamelet/shared build
+      - name: Run 5-step bundle validation & extract to R2
+        env:
+          SUBMISSION_ID: ${{ github.event.client_payload.submissionId }}
+          GAME_SLUG: ${{ github.event.client_payload.slug }}
+          GAME_VERSION: ${{ github.event.client_payload.version }}
+          R2_STAGING_KEY: ${{ github.event.client_payload.r2StagingKey }}
+          API_BASE_URL: ${{ github.event.client_payload.apiBaseUrl }}
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET_NAME: ${{ secrets.R2_BUCKET_NAME }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          INTERNAL_WEBHOOK_SECRET: ${{ secrets.INTERNAL_WEBHOOK_SECRET }}
+        run: node scripts/cloud-validate.mjs

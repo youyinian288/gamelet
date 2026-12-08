@@ -1,0 +1,30 @@
+{
+  "name": "@gamelet/cli",
+  "version": "0.1.0",
+  "type": "module",
+  "bin": {
+    "gamelet": "./dist/bin.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "SKILL.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@gamelet/sdk": "workspace:*",
+    "@gamelet/shared": "workspace:*",
+    "fflate": "^0.8.2",
+    "sharp": "^0.33.5"
+  }
+}

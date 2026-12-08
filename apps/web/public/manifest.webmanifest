@@ -1,0 +1,15 @@
+{
+  "name": "Gamelet — Creative HTML5 Micro-Game Weekly",
+  "short_name": "Gamelet",
+  "start_url": "/en/",
+  "display": "standalone",
+  "background_color": "#f8f6f1",
+  "theme_color": "#111318",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "gravity-loop",
+  "version": "1.0.0",
+  "files": [
+    {
+      "path": "assets/game.js",
+      "size": 13991,
+      "sha256": "50515b2ccbf1073453d0df3602eecc89a46d1087e912796ca79391aa28d28852"
+    },
+    {
+      "path": "index.html",
+      "size": 4763,
+      "sha256": "06966b480db1cdb5c6fb792c72c2c813771a97c330628c3b682f1d8c3de49adf"
+    }
+  ]
+}

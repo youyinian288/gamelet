@@ -1,0 +1,38 @@
+{
+  "slug": "pulse-orbit",
+  "version": "1.0.0",
+  "entry": "index.html",
+  "cover": "cover.webp",
+  "offline": true,
+  "orientation": "portrait",
+  "controls": ["touch", "keyboard"],
+  "category": "arcade",
+  "built_with": "Antigravity",
+  "sdk_enabled": true,
+  "i18n": {
+    "en": {
+      "title": "Pulse Orbit",
+      "tagline": "One-tap orbital reflex arcade: snap between inner and outer rings to dodge shockwaves.",
+      "what_is_it": "A high-tempo one-finger arcade survival game powered by procedural Web Audio harmonics and 60fps geometric trails.",
+      "how_to_play": "Tap anywhere or press Space to jump between the inner and outer orbit rings. Collect amber tempo orbs for combo multipliers and dodge red barrier arcs."
+    },
+    "zh": {
+      "title": "脉冲轨道",
+      "tagline": "单指极速反应街机：点击切换内外双环轨道，擦肩闪避红色冲击弧并连击吸分。",
+      "what_is_it": "单手可玩的快节奏双环躲避街机游戏，全部粒子与节拍音效均由浏览器本地实时合成，重开只需 0.1 秒。",
+      "how_to_play": "点击屏幕任意位置（或按空格键）在内圈与外圈之间瞬间切换轨道。吃掉琥珀色节拍光球叠加倍率，躲开红色障碍弧线。"
+    },
+    "ja": {
+      "title": "パルス・オービット",
+      "tagline": "指一本で内外2つの軌道を瞬時に切り替え、赤い衝撃波をかわすハイテンポ・アーケード。",
+      "what_is_it": "Web Audioのハーモニック合成音と60fpsのベクター軌跡が織りなす、片手操作特化のサバイバルアーケード。",
+      "how_to_play": "画面タップ（またはスペースキー）で内周と外周の軌道を往復します。赤いバリアを避けながら金色のオーブを連続回収してハイスコアを狙いましょう。"
+    },
+    "ko": {
+      "title": "펄스 오르빗",
+      "tagline": "원터치로 내·외곽 궤도를 넘나들며 붉은 충격파를 피하는 초고속 반응 아케이드.",
+      "what_is_it": "한 손가락 조작에 최적화된 60fps 기하학 서바이벌 아케이드와 Web Audio 실시간 신스 사운드가 결합된 마이크로 게임입니다.",
+      "how_to_play": "화면 아무 곳이나 탭하거나 스페이스바를 눌러 안쪽·바깥쪽 궤도를 전환하세요. 붉은 장벽을 피하며 황금 오브를 모아 콤보 점수를 올리세요."
+    }
+  }
+}

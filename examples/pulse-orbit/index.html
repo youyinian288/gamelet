@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Pulse Orbit</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #0b0d12;
+      color: #f8f6f1;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+    .hud {
+      position: fixed;
+      top: 14px;
+      left: 14px;
+      right: 14px;
+      display: flex;
+      justify-content: space-between;
+      pointer-events: none;
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .badge {
+      background: rgba(23, 27, 36, 0.85);
+      border: 1px solid #2b3344;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+    canvas {
+      display: block;
+      width: min(94vw, 520px);
+      height: min(94vw, 520px);
+    }
+  </style>
+</head>
+<body>
+  <div class="hud">
+    <div class="badge" id="score-badge">SCORE 0</div>
+    <div class="badge" id="best-badge">BEST 0</div>
+  </div>
+  <canvas id="arena" width="600" height="600"></canvas>
+  <script src="./assets/game.js"></script>
+</body>
+</html>

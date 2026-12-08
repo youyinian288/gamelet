@@ -1,0 +1,61 @@
+---
+import type { Locale } from '@gamelet/shared';
+import { formatBundleSize, type PublishedGameRecord } from '../data/games';
+import { TRANSLATIONS } from '../i18n/translations';
+
+interface Props {
+  lang: Locale;
+  game: PublishedGameRecord;
+}
+
+const { lang, game } = Astro.props;
+const copy = game.i18n[lang];
+const t = TRANSLATIONS[lang];
+const sizeLabel = `${formatBundleSize(game.size_bytes)} · ${game.size_tier.toUpperCase()}`;
+---
+<a
+  href={`/${lang}/play/${game.slug}/`}
+  data-game-card
+  data-tier={game.size_tier}
+  data-category={game.category}
+  class="group flex flex-col overflow-hidden rounded-2xl border border-[#e2dfd7] bg-white transition-all hover:-translate-y-0.5 hover:border-[#111318] hover:shadow-md"
+>
+  <div class="relative aspect-[16/10] w-full overflow-hidden bg-[#111318]">
+    <img
+      src={`/covers/${game.slug}.webp`}
+      alt={copy.title}
+      width="1280"
+      height="800"
+      loading="lazy"
+      class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+    />
+    <span class="font-mono-tabular absolute right-2.5 top-2.5 rounded-full bg-[#111318]/85 px-2.5 py-0.5 text-[11px] font-medium text-[#f8f6f1] backdrop-blur">
+      {sizeLabel}
+    </span>
+  </div>
+
+  <div class="flex flex-1 flex-col justify-between p-4">
+    <div>
+      <div class="flex items-center justify-between gap-2">
+        <h3 class="truncate text-base font-bold text-[#111318]">{copy.title}</h3>
+        <span class="shrink-0 rounded bg-[#f8f6f1] px-2 py-0.5 text-[11px] font-medium text-[#5a5d66]">
+          {t.categories[game.category]}
+        </span>
+      </div>
+      <p class="mt-1.5 line-clamp-2 text-sm leading-snug text-[#5a5d66]">
+        {copy.tagline}
+      </p>
+    </div>
+
+    <div class="mt-4 flex items-center justify-between border-t border-[#e2dfd7]/70 pt-3 text-[11px] text-[#5a5d66]">
+      <div class="flex items-center gap-1.5">
+        <span>{game.controls.includes('touch') ? '📱' : ''}</span>
+        <span>{game.controls.includes('keyboard') ? '⌨️' : ''}</span>
+        <span class="font-mono-tabular uppercase">{game.orientation}</span>
+      </div>
+      <span class="rounded border border-[#e2dfd7] px-1.5 py-0.5 font-mono-tabular text-[10px]">
+        {game.built_with}
+      </span>
+    </div>
+  </div>
+</a>

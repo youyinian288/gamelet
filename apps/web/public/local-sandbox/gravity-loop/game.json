@@ -1,0 +1,41 @@
+{
+  "slug": "gravity-loop",
+  "version": "1.0.0",
+  "entry": "index.html",
+  "cover": "cover.webp",
+  "offline": true,
+  "orientation": "portrait",
+  "controls": [
+    "touch",
+    "keyboard"
+  ],
+  "category": "puzzle",
+  "built_with": "Antigravity",
+  "sdk_enabled": true,
+  "i18n": {
+    "en": {
+      "title": "Gravity Loop",
+      "tagline": "Swipe in four directions to bend gravity and guide the orb through 12 minimalist chambers.",
+      "what_is_it": "A 12-stage spatial logic puzzle crafted in pure HTML5 Canvas and procedural Web Audio. Every chamber locks your momentum until impact.",
+      "how_to_play": "Swipe anywhere (or tap the on-screen D-pad / Arrow keys) to flip gravity. Collect all golden shards before reaching the cyan portal, and avoid coral spikes."
+    },
+    "zh": {
+      "title": "重力回环",
+      "tagline": "四向滑动翻转重力场，在 12 座极简几何密室中收集能量碎片并逃出生天。",
+      "what_is_it": "纯 HTML5 Canvas 与程序化 Web Audio 打造的 12 关空间逻辑解谜小游戏。每次翻转重力都会让能量球一路滑行直到撞墙停下。",
+      "how_to_play": "在屏幕任意位置上下左右滑动（或点击屏幕方向键 / 键盘方向键）切换重力方向。避开红色尖刺，集齐所有金色碎片后进入青色传送门即可过关。"
+    },
+    "ja": {
+      "title": "グラビティ・ループ",
+      "tagline": "4方向スワイプで重力を操り、12の幾何学迷宮を突破する空間パズル。",
+      "what_is_it": "HTML5 CanvasとプロシージャルWeb Audioのみで構築された12ステージの空間ロジックパズル。一度動いたオーブは壁に当たるまで止まりません。",
+      "how_to_play": "画面スワイプ（または画面ボタン・矢印キー）で重力方向を切り替え、赤いトゲを避けながら金色のシャードをすべて集めて青いポータルへ到達しましょう。"
+    },
+    "ko": {
+      "title": "그래비티 루프",
+      "tagline": "네 방향으로 스와이프해 중력을 바꾸고 12개의 미니멀 미로를 탈출하세요.",
+      "what_is_it": "순수 HTML5 Canvas와 절차적 Web Audio로 제작된 12스테이지 공간 퍼즐 게임입니다. 오브는 벽에 부딪힐 때까지 멈추지 않고 미끄러집니다.",
+      "how_to_play": "화면을 스와이프하거나 방향 패드/키보드 방향키를 눌러 중력을 전환하세요. 붉은 가시를 피해 황금 조각을 모두 모은 뒤 청록색 포탈로 들어가면 클리어됩니다."
+    }
+  }
+}

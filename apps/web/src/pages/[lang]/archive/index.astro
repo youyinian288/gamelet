@@ -1,0 +1,47 @@
+---
+import { LOCALES, type Locale } from '@gamelet/shared';
+import GameCard from '../../../components/GameCard.astro';
+import { getPublishedGames, type PublishedGameRecord } from '../../../data/games';
+import { TRANSLATIONS } from '../../../i18n/translations';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+
+export function getStaticPaths() {
+  return LOCALES.map((lang) => ({ params: { lang } }));
+}
+
+const { lang } = Astro.params as { lang: Locale };
+const t = TRANSLATIONS[lang];
+const games = await getPublishedGames();
+
+const issues = new Map<number, PublishedGameRecord[]>();
+for (const g of games) {
+  const list = issues.get(g.issue_number) ?? [];
+  list.push(g);
+  issues.set(g.issue_number, list);
+}
+const sortedIssues = Array.from(issues.entries()).sort((a, b) => b[0] - a[0]);
+---
+<BaseLayout lang={lang} title={`${t.archive.title} — ${t.siteName}`} description={t.archive.subtitle} routeSuffix="/archive/">
+  <section class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+    <h1 class="text-3xl font-extrabold tracking-tight">{t.archive.title}</h1>
+    <p class="mt-2 text-sm sm:text-base text-[#5a5d66]">{t.archive.subtitle}</p>
+
+    <div class="mt-10 space-y-12">
+      {sortedIssues.map(([issueNum, issueGames]) => (
+        <div>
+          <div class="flex items-center gap-3 border-b border-[#e2dfd7] pb-3">
+            <span class="font-mono-tabular rounded-full bg-[#111318] px-3 py-1 text-xs font-bold text-[#f59e0b]">
+              {t.hero.issueBadge(issueNum)}
+            </span>
+            <h2 class="text-lg font-bold">{t.archive.issueHeading(issueNum)}</h2>
+          </div>
+          <div class="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {issueGames.map((game) => (
+              <GameCard lang={lang} game={game} />
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

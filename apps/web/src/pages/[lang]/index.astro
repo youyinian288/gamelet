@@ -1,0 +1,181 @@
+---
+import { CATEGORIES, LOCALES, SIZE_TIERS, type Locale } from '@gamelet/shared';
+import GameCard from '../../components/GameCard.astro';
+import { formatBundleSize, getPublishedGames } from '../../data/games';
+import { TRANSLATIONS } from '../../i18n/translations';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export function getStaticPaths() {
+  return LOCALES.map((lang) => ({ params: { lang } }));
+}
+
+const { lang } = Astro.params as { lang: Locale };
+const t = TRANSLATIONS[lang];
+const games = await getPublishedGames();
+const heroGame = games[0]!;
+const heroCopy = heroGame.i18n[lang];
+const heroSize = `${formatBundleSize(heroGame.size_bytes)} · ${heroGame.size_tier.toUpperCase()}`;
+---
+<BaseLayout lang={lang} title={`${t.siteName} — ${t.tagline}`} description={t.tagline} routeSuffix="/">
+  <!-- Hero Section (60/40 Editorial Arcade) -->
+  <section class="mx-auto max-w-6xl px-4 pt-6 sm:px-6 sm:pt-10">
+    <div class="grid overflow-hidden rounded-3xl border border-[#e2dfd7] bg-white shadow-sm lg:grid-cols-12">
+      <a href={`/${lang}/play/${heroGame.slug}/`} class="group relative aspect-[16/10] overflow-hidden bg-[#111318] lg:col-span-7">
+        <img
+          src={`/covers/${heroGame.slug}.webp`}
+          alt={heroCopy.title}
+          width="1280"
+          height="800"
+          class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+        />
+        <span class="font-mono-tabular absolute left-4 top-4 rounded-full bg-[#e8452c] px-3 py-1 text-xs font-bold tracking-wider text-white shadow">
+          {t.hero.issueBadge(heroGame.issue_number)}
+        </span>
+      </a>
+
+      <div class="flex flex-col justify-between p-6 sm:p-8 lg:col-span-5">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#5a5d66]">
+            <span>{t.hero.featuredLabel}</span>
+            <span>·</span>
+            <span>{t.categories[heroGame.category]}</span>
+          </div>
+          <h1 class="mt-2 text-2xl sm:text-3xl font-extrabold tracking-tight text-[#111318]">
+            {heroCopy.title}
+          </h1>
+          <p class="mt-3 text-sm sm:text-base leading-relaxed text-[#5a5d66]">
+            {heroCopy.tagline}
+          </p>
+        </div>
+
+        <div class="mt-6 space-y-4">
+          <div class="flex flex-wrap items-center gap-2 font-mono-tabular text-xs">
+            <span class="rounded-md bg-[#111318] px-2.5 py-1 font-semibold text-[#f59e0b]">
+              {heroSize}
+            </span>
+            <span class="rounded-md border border-[#e2dfd7] bg-[#f8f6f1] px-2.5 py-1 text-[#111318]">
+              {t.hero.offlineReady}
+            </span>
+            <span class="rounded-md border border-[#e2dfd7] bg-[#f8f6f1] px-2.5 py-1 text-[#111318]">
+              {t.hero.zeroLogin}
+            </span>
+          </div>
+
+          <a
+            href={`/${lang}/play/${heroGame.slug}/`}
+            class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#e8452c] px-5 py-3 text-sm font-bold text-white shadow-sm hover:bg-[#cf3720] transition-colors"
+          >
+            <span>▶</span>
+            <span>{t.hero.playNow}</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Filter Bar + Bento Grid -->
+  <section class="mx-auto max-w-6xl px-4 pt-10 sm:px-6">
+    <div class="flex flex-col gap-3 border-b border-[#e2dfd7] pb-4 md:flex-row md:items-center md:justify-between">
+      <div class="flex flex-wrap items-center gap-1.5" id="tier-filters">
+        <button
+          type="button"
+          data-filter-tier="all"
+          class="filter-tier-btn rounded-full bg-[#111318] px-3 py-1 text-xs font-semibold text-white cursor-pointer"
+        >
+          {t.filters.allSizes}
+        </button>
+        {SIZE_TIERS.map((tier) => (
+          <button
+            type="button"
+            data-filter-tier={tier}
+            class="filter-tier-btn font-mono-tabular rounded-full border border-[#e2dfd7] bg-white px-3 py-1 text-xs font-medium text-[#5a5d66] hover:border-[#111318] cursor-pointer"
+          >
+            {t.sizeTiers[tier]}
+          </button>
+        ))}
+      </div>
+
+      <div class="flex flex-wrap items-center gap-1.5" id="category-filters">
+        <button
+          type="button"
+          data-filter-cat="all"
+          class="filter-cat-btn rounded-lg bg-[#111318] px-2.5 py-1 text-xs font-semibold text-white cursor-pointer"
+        >
+          {t.filters.allCategories}
+        </button>
+        {CATEGORIES.map((cat) => (
+          <button
+            type="button"
+            data-filter-cat={cat}
+            class="filter-cat-btn rounded-lg border border-[#e2dfd7] bg-white px-2.5 py-1 text-xs font-medium text-[#5a5d66] hover:border-[#111318] cursor-pointer"
+          >
+            {t.categories[cat]}
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <div id="games-grid" class="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {games.map((game) => (
+        <GameCard lang={lang} game={game} />
+      ))}
+    </div>
+
+    <p id="empty-filter-msg" class="hidden py-12 text-center text-sm text-[#5a5d66]">
+      {t.filters.emptyState}
+    </p>
+  </section>
+
+  <script>
+    let activeTier = 'all';
+    let activeCat = 'all';
+
+    const cards = Array.from(document.querySelectorAll('[data-game-card]'));
+    const emptyMsg = document.getElementById('empty-filter-msg');
+
+    function applyFilters() {
+      let visible = 0;
+      cards.forEach((card) => {
+        const tier = card.getAttribute('data-tier');
+        const cat = card.getAttribute('data-category');
+        const okTier = activeTier === 'all' || tier === activeTier;
+        const okCat = activeCat === 'all' || cat === activeCat;
+        if (okTier && okCat) {
+          card.classList.remove('hidden');
+          visible += 1;
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+      emptyMsg?.classList.toggle('hidden', visible > 0);
+    }
+
+    document.querySelectorAll('.filter-tier-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeTier = btn.getAttribute('data-filter-tier') || 'all';
+        document.querySelectorAll('.filter-tier-btn').forEach((b) => {
+          const isActive = b === btn;
+          b.classList.toggle('bg-[#111318]', isActive);
+          b.classList.toggle('text-white', isActive);
+          b.classList.toggle('bg-white', !isActive);
+          b.classList.toggle('text-[#5a5d66]', !isActive);
+        });
+        applyFilters();
+      });
+    });
+
+    document.querySelectorAll('.filter-cat-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeCat = btn.getAttribute('data-filter-cat') || 'all';
+        document.querySelectorAll('.filter-cat-btn').forEach((b) => {
+          const isActive = b === btn;
+          b.classList.toggle('bg-[#111318]', isActive);
+          b.classList.toggle('text-white', isActive);
+          b.classList.toggle('bg-white', !isActive);
+          b.classList.toggle('text-[#5a5d66]', !isActive);
+        });
+        applyFilters();
+      });
+    });
+  </script>
+</BaseLayout>

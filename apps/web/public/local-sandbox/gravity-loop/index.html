@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Gravity Loop</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #0b0d12;
+      color: #f8f6f1;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      padding: 10px 12px 14px;
+    }
+    .hud {
+      width: 100%;
+      max-width: 460px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-variant-numeric: tabular-nums;
+      font-size: 13px;
+      letter-spacing: 0.04em;
+    }
+    .pill {
+      background: #171b24;
+      border: 1px solid #282f3e;
+      padding: 5px 10px;
+      border-radius: 999px;
+      color: #e2e8f0;
+      font-weight: 600;
+    }
+    .pill button {
+      background: none;
+      border: none;
+      color: #f59e0b;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 0 4px;
+      font-size: 13px;
+    }
+    canvas {
+      display: block;
+      max-width: min(92vw, 440px);
+      max-height: 60vh;
+      aspect-ratio: 1 / 1;
+      border-radius: 16px;
+      background: #11151e;
+      border: 1px solid #252c3b;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.55);
+    }
+    .dpad {
+      display: grid;
+      grid-template-columns: repeat(3, 52px);
+      grid-template-rows: repeat(2, 44px);
+      gap: 6px;
+      justify-content: center;
+      align-items: center;
+    }
+    .dpad button {
+      height: 44px;
+      border-radius: 10px;
+      border: 1px solid #2b3344;
+      background: #171b24;
+      color: #f8f6f1;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .dpad button:active { background: #e8452c; border-color: #e8452c; }
+    .dpad .up { grid-column: 2; grid-row: 1; }
+    .dpad .left { grid-column: 1; grid-row: 2; }
+    .dpad .down { grid-column: 2; grid-row: 2; }
+    .dpad .right { grid-column: 3; grid-row: 2; }
+  </style>
+<!-- gamelet:hardening --><style>html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;}</style>
+<!-- gamelet:sdk --><script>"use strict";(()=>{(()=>{let s="gamelet-sdk",o=!1,r=(navigator.language||"en").slice(0,2),d=!1,i=new Set,u=new Set,m=new Set;function n(t,e){let a=window.parent;a&&a!==window&&a.postMessage(e===void 0?{channel:s,v:1,type:t}:{channel:s,v:1,type:t,payload:e},"*")}function c(t){let e=!!t;e!==o&&(o=e,i.forEach(a=>a(o)))}function p(t){let e=t.data;!e||e.channel!==s||e.v!==1||(e.type==="gamelet:config"&&e.payload?(typeof e.payload.locale=="string"&&(r=e.payload.locale),typeof e.payload.muted=="boolean"&&c(e.payload.muted)):e.type==="gamelet:set_mute"&&e.payload?c(e.payload.muted):e.type==="gamelet:pause"?u.forEach(a=>a()):e.type==="gamelet:resume"&&m.forEach(a=>a()))}function l(t,e){return t.add(e),()=>t.delete(e)}let g={init(){return d||(d=!0,window.addEventListener("message",p)),n("gamelet:init"),Promise.resolve({muted:o,locale:r,adsEnabled:!1})},ready(){n("gamelet:ready")},gameplayStart(){n("gamelet:gameplay_start")},gameplayEnd(t){n("gamelet:gameplay_end",t)},restart(){n("gamelet:restart")},showInterstitial(){return n("gamelet:ad_interstitial"),Promise.resolve()},showRewarded(){return n("gamelet:ad_rewarded"),Promise.resolve({enabled:!1,rewarded:!1})},isMuted(){return o},onMuteChange(t){return l(i,t)},onPause(t){return l(u,t)},onResume(t){return l(m,t)}},f=window;f.GameSDK=g,f.GameletSDK=g})();})();</script>
+</head>
+<body>
+  <div class="hud">
+    <div class="pill">
+      <button id="prev-lvl" type="button" aria-label="Previous">◀</button>
+      <span id="lvl-label">01 / 12</span>
+      <button id="next-lvl" type="button" aria-label="Next">▶</button>
+    </div>
+    <div class="pill" id="shard-label">★ 0/1</div>
+    <div class="pill">
+      <span id="moves-label">0 MOVES</span>
+      <button id="reset-btn" type="button" aria-label="Restart">↻</button>
+    </div>
+  </div>
+
+  <canvas id="board" width="540" height="540"></canvas>
+
+  <div class="dpad" aria-label="Gravity Controls">
+    <button class="up" data-dir="0,-1" type="button">▲</button>
+    <button class="left" data-dir="-1,0" type="button">◀</button>
+    <button class="down" data-dir="0,1" type="button">▼</button>
+    <button class="right" data-dir="1,0" type="button">▶</button>
+  </div>
+
+  <script src="./assets/game.js"></script>
+</body>
+</html>

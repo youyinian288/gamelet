@@ -1,0 +1,25 @@
+---
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="refresh" content="0;url=/en/" />
+  <title>Gamelet — Creative HTML5 Micro-Game Weekly</title>
+  <script>
+    const navLang = (navigator.language || 'en').slice(0, 2).toLowerCase();
+    const supported = ['en', 'zh', 'ja', 'ko'];
+    const target = supported.includes(navLang) ? navLang : 'en';
+    window.location.replace('/' + target + '/');
+  </script>
+</head>
+<body style="font-family:system-ui,sans-serif;padding:2rem;background:#f8f6f1;color:#111318;">
+  <p>Redirecting to Gamelet...</p>
+  <ul>
+    <li><a href="/en/">English</a></li>
+    <li><a href="/zh/">中文</a></li>
+    <li><a href="/ja/">日本語</a></li>
+    <li><a href="/ko/">한국어</a></li>
+  </ul>
+</body>
+</html>

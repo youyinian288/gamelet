@@ -1,0 +1,16 @@
+{
+  "slug": "pulse-orbit",
+  "version": "1.0.0",
+  "files": [
+    {
+      "path": "assets/game.js",
+      "size": 8655,
+      "sha256": "803454bc2c4d3bc32380cc823db81a2b3cc87babaf604d1e75f4a3fce4f00c49"
+    },
+    {
+      "path": "index.html",
+      "size": 2992,
+      "sha256": "2189e51e6755db141b1482601b4cd48192e7a626460579e866d1e4800ef5d0d1"
+    }
+  ]
+}

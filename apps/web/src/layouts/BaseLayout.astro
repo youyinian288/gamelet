@@ -1,0 +1,175 @@
+---
+import { LOCALES, type Locale } from '@gamelet/shared';
+import { LOCALE_LABELS, TRANSLATIONS } from '../i18n/translations';
+import '../styles/global.css';
+
+interface Props {
+  lang: Locale;
+  title: string;
+  description: string;
+  routeSuffix?: string;
+}
+
+const { lang, title, description, routeSuffix = '' } = Astro.props;
+const t = TRANSLATIONS[lang];
+const normalizedSuffix = routeSuffix.startsWith('/') ? routeSuffix : `/${routeSuffix}`;
+const canonicalUrl = `https://oncebench.com/${lang}${normalizedSuffix === '/' ? '/' : normalizedSuffix}`;
+---
+<!doctype html>
+<html lang={lang}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <meta name="theme-color" content="#111318" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="canonical" href={canonicalUrl} />
+  {LOCALES.map((loc) => (
+    <link
+      rel="alternate"
+      hreflang={loc}
+      href={`https://oncebench.com/${loc}${normalizedSuffix === '/' ? '/' : normalizedSuffix}`}
+    />
+  ))}
+  <link rel="alternate" hreflang="x-default" href={`https://oncebench.com/en${normalizedSuffix === '/' ? '/' : normalizedSuffix}`} />
+</head>
+<body class="min-h-screen flex flex-col bg-[#f8f6f1] text-[#111318]">
+  <header class="sticky top-0 z-40 border-b border-[#e2dfd7] bg-[#f8f6f1]/95 backdrop-blur">
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
+      <div class="flex items-center gap-6">
+        <a href={`/${lang}/`} class="flex items-center gap-2 font-bold tracking-tight text-lg">
+          <span class="inline-flex h-7 w-7 items-center justify-center rounded-md bg-[#111318] text-xs font-mono-tabular text-[#f59e0b]">
+            G
+          </span>
+          <span>{t.siteName}</span>
+        </a>
+        <nav class="hidden md:flex items-center gap-5 text-sm font-medium text-[#5a5d66]">
+          <a href={`/${lang}/`} class="hover:text-[#111318] transition-colors">{t.nav.weekly}</a>
+          <a href={`/${lang}/archive/`} class="hover:text-[#111318] transition-colors">{t.nav.archive}</a>
+          <a href={`/${lang}/1mb-jam/`} class="hover:text-[#111318] transition-colors">{t.nav.jam}</a>
+        </nav>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div class="flex items-center rounded-lg border border-[#e2dfd7] bg-white p-0.5 text-xs font-medium">
+          {LOCALES.map((loc) => (
+            <a
+              href={`/${loc}${normalizedSuffix === '/' ? '/' : normalizedSuffix}`}
+              class:list={[
+                'rounded-md px-2 py-1 transition-colors',
+                loc === lang ? 'bg-[#111318] text-white' : 'text-[#5a5d66] hover:text-[#111318]',
+              ]}
+            >
+              {LOCALE_LABELS[loc]}
+            </a>
+          ))}
+        </div>
+
+        <button
+          id="open-ai-publish-btn"
+          type="button"
+          class="inline-flex items-center gap-1.5 rounded-lg bg-[#e8452c] px-3 py-1.5 text-xs sm:text-sm font-semibold text-white shadow-sm hover:bg-[#cf3720] transition-colors min-w-[92px] justify-center cursor-pointer"
+        >
+          <span>⚡</span>
+          <span>{t.nav.aiPublish}</span>
+        </button>
+      </div>
+    </div>
+    <nav class="flex md:hidden items-center justify-around border-t border-[#e2dfd7] bg-[#f8f6f1] px-4 py-1.5 text-xs font-medium text-[#5a5d66]">
+      <a href={`/${lang}/`} class="py-1 hover:text-[#111318]">{t.nav.weekly}</a>
+      <a href={`/${lang}/archive/`} class="py-1 hover:text-[#111318]">{t.nav.archive}</a>
+      <a href={`/${lang}/1mb-jam/`} class="py-1 hover:text-[#111318]">{t.nav.jam}</a>
+    </nav>
+  </header>
+
+  <main class="flex-1">
+    <slot />
+  </main>
+
+  <footer class="mt-16 border-t border-[#e2dfd7] bg-white/60 py-8">
+    <div class="mx-auto flex max-w-6xl flex-col sm:flex-row items-center justify-between gap-4 px-4 text-xs text-[#5a5d66] sm:px-6">
+      <p>{t.footer.colophon}</p>
+      <div class="flex items-center gap-4 font-mono-tabular">
+        <a href="https://github.com/oncebench/gamelet" target="_blank" rel="noopener noreferrer" class="underline decoration-[#e2dfd7] hover:text-[#111318]">
+          GitHub Archive
+        </a>
+        <span>·</span>
+        <span>Ed25519 Verified</span>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="ai-publish-modal" class="m-auto w-[92vw] max-w-lg rounded-2xl border border-[#e2dfd7] bg-white p-6 text-[#111318] shadow-2xl backdrop:bg-black/50">
+    <div class="flex items-start justify-between gap-4">
+      <div>
+        <h2 class="text-lg font-bold">{t.publishModal.title}</h2>
+        <p class="mt-1 text-sm text-[#5a5d66]">{t.publishModal.subtitle}</p>
+      </div>
+      <button id="close-ai-publish-btn" type="button" class="rounded-lg border border-[#e2dfd7] px-2.5 py-1 text-xs font-medium hover:bg-[#f8f6f1] cursor-pointer">
+        {t.publishModal.close}
+      </button>
+    </div>
+
+    <div class="mt-5 space-y-4">
+      <div>
+        <div class="flex items-center justify-between text-xs font-semibold uppercase tracking-wide text-[#5a5d66]">
+          <span>{t.publishModal.mcpLabel}</span>
+          <button type="button" data-copy-target="mcp-cmd" class="copy-cmd-btn text-[#e8452c] hover:underline cursor-pointer">
+            {t.publishModal.copy}
+          </button>
+        </div>
+        <pre id="mcp-cmd" class="mt-1.5 overflow-x-auto rounded-lg bg-[#111318] p-3 text-xs text-[#f8f6f1] font-mono-tabular">npx -y @gamelet/mcp-server</pre>
+      </div>
+
+      <div>
+        <div class="flex items-center justify-between text-xs font-semibold uppercase tracking-wide text-[#5a5d66]">
+          <span>{t.publishModal.cliLabel}</span>
+          <button type="button" data-copy-target="cli-cmd" class="copy-cmd-btn text-[#e8452c] hover:underline cursor-pointer">
+            {t.publishModal.copy}
+          </button>
+        </div>
+        <pre id="cli-cmd" class="mt-1.5 overflow-x-auto rounded-lg bg-[#111318] p-3 text-xs text-[#f8f6f1] font-mono-tabular">npx @gamelet/cli prepare . && npx @gamelet/cli publish dist-submit</pre>
+      </div>
+
+      <p class="rounded-lg border border-[#e2dfd7] bg-[#f8f6f1] p-3 text-xs text-[#5a5d66]">
+        {t.publishModal.note}
+      </p>
+    </div>
+  </dialog>
+
+  <script define:vars={{ copyLabel: t.publishModal.copy, copiedLabel: t.publishModal.copied }}>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js').catch(() => {});
+      });
+    }
+
+    const modal = document.getElementById('ai-publish-modal');
+    const openBtn = document.getElementById('open-ai-publish-btn');
+    const closeBtn = document.getElementById('close-ai-publish-btn');
+
+    openBtn?.addEventListener('click', () => modal?.showModal());
+    closeBtn?.addEventListener('click', () => modal?.close());
+    modal?.addEventListener('click', (e) => {
+      if (e.target === modal) modal.close();
+    });
+
+    document.querySelectorAll('.copy-cmd-btn').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const id = btn.getAttribute('data-copy-target');
+        const el = id ? document.getElementById(id) : null;
+        if (!el) return;
+        try {
+          await navigator.clipboard.writeText(el.textContent || '');
+          btn.textContent = copiedLabel;
+          setTimeout(() => {
+            btn.textContent = copyLabel;
+          }, 1500);
+        } catch {}
+      });
+    });
+  </script>
+</body>
+</html>

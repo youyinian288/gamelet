@@ -1,0 +1,21 @@
+{
+  "name": "gamelet-monorepo",
+  "private": true,
+  "packageManager": "pnpm@12.21.0",
+  "type": "module",
+  "scripts": {
+    "build": "pnpm -r build",
+    "test": "pnpm -r test && vitest run test/e2e.test.ts",
+    "typecheck": "pnpm -r typecheck",
+    "clean": "pnpm -r clean"
+  },
+  "devDependencies": {
+    "@gamelet/api-worker": "workspace:*",
+    "@gamelet/cli": "workspace:*",
+    "@gamelet/sandbox-worker": "workspace:*",
+    "@gamelet/shared": "workspace:*",
+    "@types/node": "^22.10.2",
+    "typescript": "^5.7.3",
+    "vitest": "^3.0.5"
+  }
+}
